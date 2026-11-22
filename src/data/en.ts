@@ -1,5 +1,5 @@
 import { Globe, LayoutTemplate, Zap, Layers } from 'lucide-react'
-import type { Experience, Project } from './pt'
+import type { Experience } from './pt'
 
 export const personalInfo = {
   name: "Pedro Humberto Gama de Medeiros",
@@ -50,73 +50,6 @@ export const stacks = [
   }
 ]
 
-export const projects: Project[] = [
-  {
-    id: "catalogofacil",
-    title: "Catálogo Fácil",
-    context: "Digital catalogs for local businesses",
-    description: "Multi-tenant platform for public catalogs via link and QR Code, with delivery that organizes the selection and opens a WhatsApp conversation.",
-    longDescription: `Catálogo Fácil is a platform for businesses to create their own digital storefronts, shared through a link and QR Code, without relying on a marketplace to present products, prices, and visual identity.
-
-## How it works
-
-Each store publishes a catalog organized by categories, items, photos, prices, variations, availability, and search. When delivery is enabled, customers build a cart, provide the needed details, and choose delivery or pickup. Finishing the flow creates a structured message and opens the store's WhatsApp.
-
-## Store operations
-
-The dashboard lets merchants manage catalogs, categories, items, variations, availability, storefront visibility, suggestions, trash, visual identity, links, QR Codes, informational payment options, team members, invitations, storefront metrics, subscriptions, and change history.
-
-## Architecture and engineering
-
-The project uses React, TypeScript, and Vite on the frontend; Node.js, Express, Prisma, and PostgreSQL on the backend. Its data model isolates each store through contextual relations and authorization, with owner, manager, and global administration roles. It integrates image storage, subscription billing, and transactional emails.
-
-## Important limits and semantics
-
-The cart does not become an order stored in Catálogo Fácil. It stays in the browser and, when finished, opens WhatsApp with a prepared message. The store confirms availability, final amount, timing, delivery, and payment directly with the customer; metrics represent navigation and intent, not confirmed sales.`,
-    status: "Live",
-    tags: ["React", "TypeScript", "Node.js", "Express", "Prisma", "PostgreSQL", "Mercado Pago", "Supabase Storage"],
-    color: "from-green-500/20 to-emerald-900/40",
-    url: "https://www.catalogofacil.shop/",
-    audience: "Built for small and medium local businesses that need to organize their own digital storefront, especially food, fashion, beauty, health, home, automotive, pet, and service businesses.",
-    viableFor: "A fit for businesses that use WhatsApp for customer service and want to reduce repeated questions, centralize their catalog, and make it easier to find through a link or QR Code, without replacing commercial confirmation in the service channel.",
-    acknowledgments: {
-      name: "Flávia Regina",
-      github: "flaviamarinho10",
-      text: "I want to thank @flaviamarinho10 for her contribution to this project; she is my girlfriend and helped me with the visual development, ideas, and code."
-    }
-  },
-  {
-    id: "norteia",
-    title: "NorteIa",
-    context: "Commercial SaaS with AI",
-    description: "Multi-tenant commercial management SaaS focused on the Lead → Proposal → Client → Project cycle, with AI-generated proposals.",
-    longDescription: "NorteIa is a multi-tenant commercial management SaaS for freelancers and micro-agencies, in active development. The name comes from the verb \"nortear\" (to guide): the goal is not to store data — it's to guide the professional on what needs to be done right now.\n\nThe planned cycle goes from the first lead to the final receipt: lead capture, AI-assisted proposal generation from raw briefings, digital acceptance by the client, project kanban, and financial dashboard with PDF Receipt issuance (no invoice and no gateway in the MVP — a conscious decision recorded in the scope).\n\nThe differentiator being built around this is the **Action Inbox**: a prioritized queue that says \"collect this overdue installment\", \"reply to this viewed proposal\", \"release this project blocked by down payment\" — with a ready-to-send message to shoot to the client's WhatsApp in one click.\n\nThe architecture is multi-tenant with workspace isolation (Personal and Studio), and the data model was designed with GDPR (LGPD) in mind from the start — versioned consent, right to export, and data subject anonymization.",
-    status: "IN DEVELOPMENT · MVP under construction",
-    tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Gemini 2.0", "LGPD"],
-    color: "from-violet-500/20 to-purple-900/40",
-    audience: "Freelancers, designers, devs, and micro-agencies who currently manage sales via spreadsheets, WhatsApp, and memory — and therefore lose track of proposals, forget follow-ups, and redo budgets from scratch for each lead.",
-    viableFor: "Solo professionals and teams of 1 to 10 people who need a lean tool to run the commercial cycle — without paying for the excess of HubSpot or Pipedrive, and without the friction of stitching Notion + Bonsai + Trello + spreadsheets by hand.",
-    acknowledgments: {
-      name: "Freitas",
-      github: "Freitas024",
-      text: "A special thanks to my friend @Freitas024, who is developing this system alongside me. It's been a great partnership sharing code and ideas in building this product!"
-    }
-  },
-  {
-    id: "curriculoclaro",
-    title: "Currículo Claro",
-    context: "Resume Generator",
-    description: "Web tool to build clear, objective, ATS-friendly resumes focused on simplicity and readability.",
-    longDescription: "Currículo Claro came from observing that most resume-building tools prioritize excessive design over readability by ATS (Applicant Tracking System) software — the tool that filters candidates before they reach a human recruiter.\n\nThe tool guides users through clear sections — personal info, experience, education, and skills — with clean formatting and PDF export optimized for automated screening.\n\nThe interface was built with React, TypeScript, Shadcn/UI, and Tailwind CSS. All PDF generation happens in the browser, with no backend required.",
-    status: "Live",
-    tags: ["React", "TypeScript", "Shadcn/UI", "Tailwind CSS"],
-    color: "from-blue-500/20 to-cyan-900/40",
-    url: "https://curriculo-claro.vercel.app/",
-    github: "https://github.com/pedrogamadev/Curriculo-Claro.git",
-    audience: "Professionals looking for new opportunities who want to make sure their resume gets past automated filters and reaches the hiring team.",
-    viableFor: "Any job seeker, especially in tech, business, and marketing, where larger companies use ATS for screening. Ideal for those who don't want to rely on designers or heavy templates."
-  }
-]
 
 export const experience: Experience[] = [
   {

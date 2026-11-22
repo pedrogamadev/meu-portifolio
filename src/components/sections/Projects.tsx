@@ -1,12 +1,11 @@
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
 import { Link, useNavigate } from 'react-router-dom'
 import { useRef, useState } from 'react'
-import { portfolioData } from '@/data'
+import { getLegacyProjects, type Project } from '@/data/legacyProjects'
 import { getProjectImages } from '@/data/projectImages'
 import { Section } from '../layout/Section'
 import { ArrowUpRight } from 'lucide-react'
 import { useLanguage } from '../../contexts/LanguageContext'
-import type { Project } from '@/data/pt'
 
 function SecondaryCard({ project, index }: { project: Project; index: number }) {
   const cover = getProjectImages(project.id)[0]
@@ -151,7 +150,7 @@ function MobileProjectCard({ project, isActive, setActiveId, language }: { proje
 
 export function Projects() {
   const { language } = useLanguage()
-  const projects = portfolioData[language].projects as unknown as Project[]
+  const projects = getLegacyProjects(language)
 
   const featured = projects.find(p => p.id === 'catalogofacil')
   const secondary = projects.filter(p => p.id !== 'catalogofacil')

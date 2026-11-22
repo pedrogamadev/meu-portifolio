@@ -2,12 +2,11 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion'
 import { ArrowLeft, ArrowUpRight, Github, ChevronLeft, ChevronRight } from 'lucide-react'
-import { portfolioData } from '@/data'
+import { getLegacyProject } from '@/data/legacyProjects'
 import { getProjectImages } from '@/data/projectImages'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { useDocumentMeta } from '@/lib/useDocumentMeta'
 import { NotFound } from './NotFound'
-import type { Project } from '@/data/pt'
 import logoCatalogo from '@/assets/icons/logo-catalogo.png'
 import arabellaLogo from '@/assets/logo-arabella-dev.png'
 import logoCurriculoClaro from '@/assets/icons/curriculo-claro-logo-CB53P-Lz.png'
@@ -76,8 +75,7 @@ function ImageCarousel({ images, title }: { images: string[]; title: string }) {
 export function ProjectDetail() {
   const { id } = useParams<{ id: string }>()
   const { language } = useLanguage()
-  const projects = portfolioData[language].projects as Project[]
-  const project = projects.find(p => p.id === id)
+  const project = getLegacyProject(id, language)
 
   const { scrollY } = useScroll()
   const [isScrollingDown, setIsScrollingDown] = useState(false)
