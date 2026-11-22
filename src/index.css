@@ -70,6 +70,11 @@
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
+  /* Foco visível por teclado em todos os links, botões e controles. */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
 }
 
 /* Marquee keyframes — aplicados via inline style no componente Stack */

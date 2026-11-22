@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
+import { MotionConfig } from 'framer-motion'
 import { Header } from './components/layout/Header'
 import { Footer } from './components/layout/Footer'
 import { FloatingWhatsApp } from './components/layout/FloatingWhatsApp'
@@ -9,7 +10,7 @@ import { Stack } from './components/sections/Stack'
 import { Projects } from './components/sections/Projects'
 import { Experience } from './components/sections/Experience'
 import { Contact } from './components/sections/Contact'
-import { ProjectDetail } from './pages/ProjectDetail'
+import { CasePage } from './pages/CasePage'
 import { NotFound } from './pages/NotFound'
 import { LanguageProvider } from './contexts/LanguageContext'
 
@@ -47,16 +48,19 @@ function App() {
   return (
     <BrowserRouter>
       <LanguageProvider>
-        <div className="min-h-screen bg-background text-foreground font-serif selection:bg-primary/30 selection:text-white">
-          <Header />
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/projeto/:id" element={<ProjectDetail />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-          <Footer />
-          <FloatingWhatsApp />
-        </div>
+        {/* Animações de transformação respeitam prefers-reduced-motion do sistema. */}
+        <MotionConfig reducedMotion="user">
+          <div className="min-h-screen bg-background text-foreground font-serif selection:bg-primary/30 selection:text-white">
+            <Header />
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/projeto/:id" element={<CasePage />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+            <Footer />
+            <FloatingWhatsApp />
+          </div>
+        </MotionConfig>
       </LanguageProvider>
     </BrowserRouter>
   )
