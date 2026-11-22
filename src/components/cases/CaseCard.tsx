@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import type { Case } from '@/data/cases/types'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { cn } from '@/lib/utils'
+import { loc } from '@/lib/i18n'
 import { Surface } from '@/components/ui/Surface'
 import { KpiStrip } from './KpiStrip'
 import { RoleChips } from './RoleChips'
@@ -58,7 +59,7 @@ export function CaseCard({ item, size = 'sm', footnote, className }: CaseCardPro
               to={`/projeto/${item.id}`}
               className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
             >
-              {item.title}
+              {loc(item.title, language)}
             </Link>
           </h3>
           <p className="text-sm leading-relaxed text-muted-foreground">

@@ -5,7 +5,7 @@ export const seecOraculo: Case = {
   group: 'seec',
   published: true,
   order: 3,
-  title: 'Oráculo · Base de soluções',
+  title: { pt: 'Oráculo · Base de soluções', en: 'Oráculo · Solutions knowledge base' },
   tagline: {
     pt: 'Tutoriais e resoluções do suporte, consultados direto pelo SGC.',
     en: 'Support tutorials and resolutions, queried straight from SGC.',

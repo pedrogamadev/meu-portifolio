@@ -5,7 +5,7 @@ export const seecSso: Case = {
   group: 'seec',
   published: true,
   order: 1,
-  title: 'SSO · Login central',
+  title: { pt: 'SSO · Login central', en: 'SSO · Central login' },
   tagline: {
     pt: 'Login único dos sistemas da SEEC/GPD, autenticado no Active Directory.',
     en: 'Single sign-on for SEEC/GPD systems, authenticated against Active Directory.',

@@ -23,7 +23,8 @@ export type Case = {
   group: CaseGroup
   published: boolean
   order: number
-  title: string
+  /** String quando o nome é igual nos dois idiomas (ex.: "Catálogo Fácil"); `Localized` quando tem descrição. */
+  title: string | Localized
   tagline: Localized
   status: Localized
   links?: { url?: string; github?: string; marketplace?: string }

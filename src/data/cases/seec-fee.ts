@@ -6,7 +6,7 @@ export const seecFee: Case = {
   group: 'seec',
   published: true,
   order: 5,
-  title: 'FEE · Movimentação financeira das escolas',
+  title: { pt: 'FEE · Movimentação financeira das escolas', en: 'FEE · School financial transactions' },
   tagline: {
     pt: 'Extratos, saldos e relatórios financeiros das escolas estaduais.',
     en: 'Bank statements, balances and financial reports for state schools.',

@@ -5,7 +5,7 @@ export const seecSgc: Case = {
   group: 'seec',
   published: true,
   order: 2,
-  title: 'SGC · Gerenciamento de chamados',
+  title: { pt: 'SGC · Gerenciamento de chamados', en: 'SGC · Ticket management' },
   tagline: {
     pt: 'Fila de suporte em tempo real para a equipe técnica da secretaria.',
     en: "Real-time support queue for the secretariat's technical team.",

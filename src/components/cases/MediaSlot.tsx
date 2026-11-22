@@ -46,7 +46,7 @@ export function MediaSlot({ media, fit = 'natural', className }: MediaSlotProps)
         as="figure"
         className={cn(
           'relative flex flex-col items-center justify-center gap-3 border-dashed px-6 py-10 text-center',
-          fit === 'cover' ? 'h-full min-h-48' : 'aspect-video',
+          fit === 'cover' ? 'h-full min-h-48' : 'min-h-48 md:min-h-56',
           className,
         )}
       >

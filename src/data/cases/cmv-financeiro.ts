@@ -7,7 +7,7 @@ export const cmvFinanceiro: Case = {
   group: 'cmv',
   published: false,
   order: 1,
-  title: 'CMV · Financeiro das lojas',
+  title: { pt: 'CMV · Financeiro das lojas', en: 'CMV · Store finances' },
   tagline: { pt: 'PREENCHER', en: 'PREENCHER' },
   status: { pt: 'PREENCHER', en: 'PREENCHER' },
   repos: [],

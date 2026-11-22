@@ -7,7 +7,10 @@ export const cmvGestaoEntrega: Case = {
   group: 'cmv',
   published: false,
   order: 3,
-  title: 'CMV · Gestão do time terceirizado e QA do delivery',
+  title: {
+    pt: 'CMV · Gestão do time terceirizado e QA do delivery',
+    en: 'CMV · Outsourced team management and delivery QA',
+  },
   tagline: { pt: 'PREENCHER', en: 'PREENCHER' },
   status: { pt: 'PREENCHER', en: 'PREENCHER' },
   repos: [],

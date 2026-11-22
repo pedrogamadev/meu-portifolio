@@ -7,6 +7,7 @@ import type { CaseGroup, Localized } from '@/data/cases/types'
 import { getCaseAsset, getProjectImages } from '@/data/projectImages'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { useDocumentMeta } from '@/lib/useDocumentMeta'
+import { loc } from '@/lib/i18n'
 import { Surface } from '@/components/ui/Surface'
 import { KpiStrip } from '@/components/cases/KpiStrip'
 import { RoleChips } from '@/components/cases/RoleChips'
@@ -104,9 +105,10 @@ export function CasePage() {
     window.scrollTo(0, 0)
   }, [id])
 
-  useDocumentMeta(item ? `${item.title} · Pedro Gama` : undefined, item?.tagline[language].replace(/`/g, ''))
+  const title = item ? loc(item.title, language) : undefined
+  useDocumentMeta(title && `${title} · Pedro Gama`, item?.tagline[language].replace(/`/g, ''))
 
-  if (!item) return <NotFound />
+  if (!item || !title) return <NotFound />
 
   const mainMedia = item.media[0]
   const mediaUrls = new Set(item.media.map(m => getCaseAsset(m.src)).filter(Boolean))
@@ -159,7 +161,7 @@ export function CasePage() {
             </span>
             <CaseStatus status={item.status[language]} />
           </div>
-          <h1 className="text-5xl font-bold leading-none tracking-tight md:text-6xl">{item.title}</h1>
+          <h1 className="text-5xl font-bold leading-none tracking-tight md:text-6xl">{title}</h1>
           <p className="max-w-3xl font-serif text-xl italic leading-relaxed text-muted-foreground md:text-2xl">
             <InlineText text={item.tagline[language]} />
           </p>
@@ -197,7 +199,7 @@ export function CasePage() {
           <MediaSlot media={mainMedia} />
           {gallery.length > 0 && (
             <Block title={t.gallery}>
-              <ImageCarousel images={gallery} title={item.title} />
+              <ImageCarousel images={gallery} title={title} />
             </Block>
           )}
         </motion.div>

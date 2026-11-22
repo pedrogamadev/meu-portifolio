@@ -7,7 +7,7 @@ export const cmvCatalogo: Case = {
   group: 'cmv',
   published: false,
   order: 2,
-  title: 'CMV · Catálogo de varejo',
+  title: { pt: 'CMV · Catálogo de varejo', en: 'CMV · Retail catalog' },
   tagline: { pt: 'PREENCHER', en: 'PREENCHER' },
   status: { pt: 'PREENCHER', en: 'PREENCHER' },
   repos: [],

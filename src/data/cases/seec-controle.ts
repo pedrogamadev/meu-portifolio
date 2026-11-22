@@ -5,7 +5,7 @@ export const seecControle: Case = {
   group: 'seec',
   published: true,
   order: 4,
-  title: 'Controle · Estações de trabalho',
+  title: { pt: 'Controle · Estações de trabalho', en: 'Controle · Workstations' },
   tagline: {
     pt: 'Mapa de setores, ilhas e equipamentos, com etiquetas QR impressas pelo navegador.',
     en: 'Map of sectors, desk clusters and equipment, with QR labels printed from the browser.',
