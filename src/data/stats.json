@@ -1,0 +1,223 @@
+{
+  "back-controle": {
+    "adrs": 0,
+    "agentCommits": 0,
+    "commits": 8,
+    "firstCommit": "2026-08",
+    "lastCommit": "2026-11",
+    "migrations": 21,
+    "months": 4,
+    "prismaModels": 9,
+    "testFiles": 13,
+    "workflows": 0
+  },
+  "back-fee": {
+    "adrs": 0,
+    "agentCommits": 0,
+    "commits": 8,
+    "firstCommit": "2026-01",
+    "lastCommit": "2026-10",
+    "migrations": 2,
+    "months": 10,
+    "prismaModels": 6,
+    "testFiles": 2,
+    "workflows": 1
+  },
+  "cardapio-app": {
+    "adrs": 19,
+    "agentCommits": 358,
+    "commits": 380,
+    "firstCommit": "2026-02",
+    "lastCommit": "2026-11",
+    "migrations": 104,
+    "months": 10,
+    "prismaModels": 56,
+    "testFiles": 396,
+    "workflows": 3
+  },
+  "cardapio-service-ops": {
+    "adrs": 18,
+    "agentCommits": 47,
+    "commits": 23,
+    "firstCommit": "2026-09",
+    "lastCommit": "2026-11",
+    "migrations": 19,
+    "months": 3,
+    "prismaModels": 23,
+    "testFiles": 43,
+    "workflows": 3
+  },
+  "front-controle": {
+    "adrs": 0,
+    "agentCommits": 0,
+    "commits": 19,
+    "firstCommit": "2026-08",
+    "lastCommit": "2026-10",
+    "migrations": 0,
+    "months": 3,
+    "prismaModels": 0,
+    "testFiles": 0,
+    "workflows": 0
+  },
+  "front-fee": {
+    "adrs": 0,
+    "agentCommits": 0,
+    "commits": 17,
+    "firstCommit": "2026-03",
+    "lastCommit": "2026-11",
+    "migrations": 0,
+    "months": 9,
+    "prismaModels": 0,
+    "testFiles": 3,
+    "workflows": 1
+  },
+  "generatedAt": "2026-11-22T18:53:44.353Z",
+  "group": {
+    "catalogo": {
+      "agentCommits": 405,
+      "commits": 403,
+      "repos": 2
+    },
+    "outros": {
+      "agentCommits": 16,
+      "commits": 28,
+      "repos": 2
+    },
+    "seec": {
+      "agentCommits": 0,
+      "commits": 163,
+      "repos": 9
+    }
+  },
+  "oraculo": {
+    "adrs": 0,
+    "agentCommits": 0,
+    "commits": 8,
+    "firstCommit": "2026-11",
+    "lastCommit": "2026-11",
+    "migrations": 2,
+    "months": 1,
+    "prismaModels": 6,
+    "testFiles": 5,
+    "workflows": 2
+  },
+  "rainbow-pixel": {
+    "adrs": 0,
+    "agentCommits": 16,
+    "commits": 22,
+    "firstCommit": "2026-11",
+    "lastCommit": "2026-11",
+    "migrations": 2,
+    "months": 1,
+    "prismaModels": 6,
+    "testFiles": 52,
+    "workflows": 1
+  },
+  "semaforo-env": {
+    "adrs": 0,
+    "agentCommits": 0,
+    "commits": 6,
+    "firstCommit": "2026-11",
+    "lastCommit": "2026-11",
+    "migrations": 0,
+    "months": 1,
+    "prismaModels": 0,
+    "testFiles": 3,
+    "workflows": 0
+  },
+  "sgc-api": {
+    "adrs": 0,
+    "agentCommits": 0,
+    "commits": 35,
+    "firstCommit": "2026-03",
+    "lastCommit": "2026-11",
+    "migrations": 32,
+    "months": 9,
+    "prismaModels": 16,
+    "testFiles": 46,
+    "workflows": 1
+  },
+  "sgc-app": {
+    "adrs": 0,
+    "agentCommits": 0,
+    "commits": 55,
+    "firstCommit": "2026-02",
+    "lastCommit": "2026-11",
+    "migrations": 0,
+    "months": 10,
+    "prismaModels": 0,
+    "testFiles": 0,
+    "workflows": 1
+  },
+  "sso-api": {
+    "adrs": 0,
+    "agentCommits": 0,
+    "commits": 10,
+    "firstCommit": "2026-11",
+    "lastCommit": "2026-11",
+    "migrations": 4,
+    "months": 1,
+    "prismaModels": 5,
+    "testFiles": 3,
+    "workflows": 1
+  },
+  "sso-app": {
+    "adrs": 0,
+    "agentCommits": 0,
+    "commits": 3,
+    "firstCommit": "2026-11",
+    "lastCommit": "2026-11",
+    "migrations": 0,
+    "months": 1,
+    "prismaModels": 0,
+    "testFiles": 0,
+    "workflows": 1
+  },
+  "system": {
+    "controle": {
+      "agentCommits": 0,
+      "commits": 27,
+      "migrations": 21,
+      "months": 4,
+      "prismaModels": 9,
+      "testFiles": 13
+    },
+    "fee": {
+      "agentCommits": 0,
+      "commits": 25,
+      "migrations": 2,
+      "months": 11,
+      "prismaModels": 6,
+      "testFiles": 5
+    },
+    "oraculo": {
+      "agentCommits": 0,
+      "commits": 8,
+      "migrations": 2,
+      "months": 1,
+      "prismaModels": 6,
+      "testFiles": 5
+    },
+    "sgc": {
+      "agentCommits": 0,
+      "commits": 90,
+      "migrations": 32,
+      "months": 10,
+      "prismaModels": 16,
+      "testFiles": 46
+    },
+    "sso": {
+      "agentCommits": 0,
+      "commits": 13,
+      "migrations": 4,
+      "months": 1,
+      "prismaModels": 5,
+      "testFiles": 3
+    }
+  },
+  "total": {
+    "commits": 594,
+    "repos": 13,
+    "seecSystems": 5
+  }
+}

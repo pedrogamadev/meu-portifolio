@@ -13,7 +13,12 @@ export const catalogofacil: Case = {
   status: { pt: 'Em produção', en: 'Live' },
   links: { url: 'https://www.catalogofacil.shop/' },
   repos: ['cardapio-app', 'cardapio-service-ops'],
-  kpis: [],
+  kpis: [
+    { label: { pt: 'models no banco', en: 'database models' }, stat: 'cardapio-app.prismaModels' },
+    { label: { pt: 'migrations', en: 'migrations' }, stat: 'cardapio-app.migrations' },
+    { label: { pt: 'arquivos de teste', en: 'test files' }, stat: 'cardapio-app.testFiles' },
+    { label: { pt: 'decisões registradas', en: 'recorded decisions' }, stat: 'cardapio-app.adrs' },
+  ],
   roles: [
     { pt: 'Produto e arquitetura', en: 'Product and architecture' },
     { pt: 'Multi-tenant com papéis', en: 'Multi-tenant with roles' },

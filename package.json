@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "validate": "tsx scripts/validate-content.ts",
+    "stats": "node scripts/collect-stats.mjs",
     "build": "npm run validate && tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
