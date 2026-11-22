@@ -66,6 +66,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   );
 }
 
+// Hook exportado junto do provider: editar este arquivo recarrega a página em vez de usar fast refresh.
+// eslint-disable-next-line react-refresh/only-export-components
 export function useLanguage() {
   const context = useContext(LanguageContext);
   if (context === undefined) {

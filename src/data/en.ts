@@ -1,4 +1,4 @@
-import { Globe, LayoutTemplate, Zap, Layers, Blocks, Workflow, Scale } from 'lucide-react'
+import { Globe, LayoutTemplate, Zap, Layers } from 'lucide-react'
 import type { Experience, Project } from './pt'
 
 export const personalInfo = {
@@ -115,18 +115,6 @@ The cart does not become an order stored in Catálogo Fácil. It stays in the br
     github: "https://github.com/pedrogamadev/Curriculo-Claro.git",
     audience: "Professionals looking for new opportunities who want to make sure their resume gets past automated filters and reaches the hiring team.",
     viableFor: "Any job seeker, especially in tech, business, and marketing, where larger companies use ATS for screening. Ideal for those who don't want to rely on designers or heavy templates."
-  },
-  {
-    id: "smp",
-    title: "SMP",
-    context: "Admin system",
-    description: "Web admin system to monitor projects with authentication, RBAC, CRUD, and Kanban.",
-    longDescription: "SMP (Project Monitoring System) is a web admin platform built to centralize project tracking in a single interface.\n\nIt includes user authentication, role-based access control (RBAC), full CRUD for projects and tasks, and a Kanban board to visualize workflow. The architecture was designed to support multiple users with distinct permission levels.\n\nBuilt with React on the frontend and Node.js on the backend, with TypeScript throughout the stack.",
-    status: "In development",
-    tags: ["React", "TypeScript", "Node.js", "RBAC"],
-    color: "from-amber-500/20 to-orange-900/40",
-    audience: "Managers and tech leads who need to track project and team progress without relying on expensive or complex tools.",
-    viableFor: "Small dev teams, digital agencies, and companies managing internal projects who want a centralized view of the status of each delivery."
   }
 ]
 
@@ -152,7 +140,7 @@ export const experience: Experience[] = [
     type: "business",
     role: "Founder / Manager",
     company: "Own Supplement Store",
-    period: "Duration ~1 year",
+    period: "2023 — 2025",
     description: "Fully responsible for management, operation, and sales of the business. This entrepreneurial experience developed a strong pragmatic vision on what really matters in a product and how to organize efficient commercial routines."
   },
   {
@@ -162,23 +150,5 @@ export const experience: Experience[] = [
     company: "Seu Natural",
     period: "Until Feb/2025",
     description: "Direct action on the front line of customer service and commercial routine. Fundamental experience for developing clear communication, negotiation, and agility in solving real customer problems."
-  }
-]
-
-export const productMindset = [
-  {
-    title: "Architecture built to scale",
-    description: "I design with multi-tenancy, data isolation, and domain modules from the first commit — because restructuring later is expensive.",
-    icon: Blocks
-  },
-  {
-    title: "From briefing to deploy",
-    description: "I like to understand the business problem before opening the editor. I gather requirements, model the database, build the API, craft the interface, and deploy — each step informing the next.",
-    icon: Workflow
-  },
-  {
-    title: "Pragmatism > perfection",
-    description: "I pick the right solution for the moment: skipping invoicing in NorteIa\u2019s MVP was a conscious decision, documented in scope. I’d rather ship something usable than keep polishing something no one has seen.",
-    icon: Scale
   }
 ]

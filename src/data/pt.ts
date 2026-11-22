@@ -1,4 +1,4 @@
-import { Globe, LayoutTemplate, Zap, Layers, Blocks, Workflow, Scale } from 'lucide-react'
+import { Globe, LayoutTemplate, Zap, Layers } from 'lucide-react'
 export interface Project {
   id: string
   title: string
@@ -134,18 +134,6 @@ O carrinho não vira um pedido salvo no Catálogo Fácil. Ele permanece no naveg
     github: "https://github.com/pedrogamadev/Curriculo-Claro.git",
     audience: "Profissionais em busca de recolocação ou novos desafios que querem garantir que seu currículo passe pelos filtros automáticos e chegue ao RH.",
     viableFor: "Qualquer candidato, especialmente em tecnologia, administração e marketing, onde empresas maiores usam ATS para triagem. Ideal para quem não quer depender de designers ou templates pesados."
-  },
-  {
-    id: "smp",
-    title: "SMP",
-    context: "Sistema administrativo",
-    description: "Sistema web administrativo para monitorar projetos com autenticação, RBAC, CRUD e Kanban.",
-    longDescription: "O SMP (Sistema de Monitoramento de Projetos) é uma plataforma administrativa web criada para centralizar o acompanhamento de projetos em uma única interface.\n\nConta com autenticação de usuários, controle de acesso baseado em papéis (RBAC), CRUD completo de projetos e tarefas, e um board Kanban para visualizar o fluxo de trabalho. A arquitetura foi projetada para suportar múltiplos usuários com níveis de permissão distintos.\n\nConstruído com React no frontend e Node.js no backend, com TypeScript em toda a stack.",
-    status: "Em desenvolvimento",
-    tags: ["React", "TypeScript", "Node.js", "RBAC"],
-    color: "from-amber-500/20 to-orange-900/40",
-    audience: "Gestores e líderes técnicos que precisam acompanhar o andamento de projetos e equipes sem depender de ferramentas caras ou complexas.",
-    viableFor: "Pequenas equipes de desenvolvimento, agências digitais e empresas que gerenciam projetos internos e querem uma visão centralizada do status de cada entrega."
   }
 ]
 
@@ -182,7 +170,7 @@ export const experience: Experience[] = [
     type: "business",
     role: "Fundador / Gestor",
     company: "Loja Própria de Suplementos",
-    period: "Duração de ~1 ano",
+    period: "2023 — 2025",
     description: "Responsável integral pela gestão, operação e vendas do negócio. Essa vivência empreendedora desenvolveu uma forte visão pragmática sobre o que realmente importa em um produto e como organizar rotinas comerciais eficientes."
   },
   {
@@ -192,23 +180,5 @@ export const experience: Experience[] = [
     company: "Seu Natural",
     period: "Até Fev/2025",
     description: "Atuação direta na linha de frente do atendimento ao público e rotina comercial. Experiência fundamental para o desenvolvimento de comunicação clara, negociação e agilidade na resolução de problemas reais de clientes."
-  }
-]
-
-export const productMindset = [
-  {
-    title: "Arquitetura pensada pra escalar",
-    description: "Eu projeto com multi-tenant, isolamento de dados e módulos de domínio desde o primeiro commit — porque reestruturar depois custa caro.",
-    icon: Blocks
-  },
-  {
-    title: "Do briefing ao deploy",
-    description: "Gosto de entender o problema do negócio antes de abrir o editor. Levanto necessidade, modelo banco, construo API, monto interface e faço deploy — cada etapa informando a próxima.",
-    icon: Workflow
-  },
-  {
-    title: "Pragmatismo > perfeição",
-    description: "Escolho a solução certa pro momento: sem NF-e no MVP do NorteIa foi decisão consciente, registrada no escopo. Prefiro entregar algo usável do que ficar polindo algo que ninguém viu.",
-    icon: Scale
   }
 ]

@@ -2,7 +2,6 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { Header } from './components/layout/Header'
 import { Footer } from './components/layout/Footer'
-import { CustomCursor } from './components/layout/CustomCursor'
 import { FloatingWhatsApp } from './components/layout/FloatingWhatsApp'
 import { Hero } from './components/sections/Hero'
 import { About } from './components/sections/About'
@@ -48,7 +47,6 @@ function App() {
   return (
     <BrowserRouter>
       <LanguageProvider>
-        <CustomCursor />
         <div className="min-h-screen bg-background text-foreground font-serif selection:bg-primary/30 selection:text-white">
           <Header />
           <Routes>
