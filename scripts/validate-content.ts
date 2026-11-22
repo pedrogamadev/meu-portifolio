@@ -15,6 +15,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { cases } from '../src/data/cases/index.ts'
 import type { Case, CaseGroup } from '../src/data/cases/types.ts'
+import { experience as experiencePt } from '../src/data/pt.ts'
+import { experience as experienceEn } from '../src/data/en.ts'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const STATS_PATH = path.join(ROOT, 'src', 'data', 'stats.json')
@@ -128,6 +130,18 @@ for (const c of cases) {
 
 for (const [id, count] of seenIds) {
   if (count > 1) errors.push(`[${id}] id duplicado (${count} cases)`)
+}
+
+// Experiência publicada não pode ter PREENCHER (ex.: entrada da CMV ainda oculta).
+for (const [lang, entries] of [['pt', experiencePt], ['en', experienceEn]] as const) {
+  for (const entry of entries) {
+    if (entry.published === false) continue
+    for (const [at, text] of collectStrings(entry, '')) {
+      if (text.includes(PLACEHOLDER)) {
+        errors.push(`[experiência ${entry.id} (${lang})] publicada com "${PLACEHOLDER}" em ${at}`)
+      }
+    }
+  }
 }
 
 if (errors.length > 0) {

@@ -61,6 +61,15 @@ export const experience: Experience[] = [
     description: "Working on the development and maintenance of internal web systems. Daily work involves building interfaces, integrating and structuring APIs, database modeling, and creating dashboards, ensuring continuous fixes and improvements for department demands."
   },
   {
+    id: 5,
+    type: "past",
+    published: false,
+    role: "Full Stack Developer",
+    company: "CMV Atacado · makeup distributor",
+    period: "PREENCHER — Aug/2026",
+    description: "PREENCHER"
+  },
+  {
     id: 2,
     type: "parallel",
     role: "Independent Full Stack Developer",

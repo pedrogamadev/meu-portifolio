@@ -39,9 +39,21 @@ export function KpiStrip({ kpis, size = 'md', max = 4, className }: KpiStripProp
     <Surface className={cn('overflow-hidden', className)}>
       <dl className={cn('-mt-px -ml-px grid', COLUMNS[items.length])}>
         {items.map(item => (
-          <div key={item.label} className={cn('flex flex-col-reverse gap-1 border-t border-l border-border', s.cell)}>
+          <div
+            key={item.label}
+            className={cn('flex flex-col-reverse justify-end gap-1 border-t border-l border-border', s.cell)}
+          >
             <dt className={cn('font-mono uppercase leading-snug tracking-wider text-muted-foreground', s.label)}>
-              {item.label}
+              {/* Palavras com hífen (ex.: SEEC-RN) não quebram no meio. */}
+              {item.label.split(/(\S+-\S+)/).map((part, i) =>
+                part.includes('-') ? (
+                  <span key={i} className="whitespace-nowrap">
+                    {part}
+                  </span>
+                ) : (
+                  part
+                ),
+              )}
             </dt>
             <dd className={cn('font-serif font-bold leading-none tracking-tight text-foreground tabular-nums', s.value)}>
               {item.value}

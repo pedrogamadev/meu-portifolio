@@ -104,7 +104,7 @@ export function CasePage() {
     window.scrollTo(0, 0)
   }, [id])
 
-  useDocumentMeta(item ? `${item.title} · Pedro Gama` : undefined, item?.tagline[language])
+  useDocumentMeta(item ? `${item.title} · Pedro Gama` : undefined, item?.tagline[language].replace(/`/g, ''))
 
   if (!item) return <NotFound />
 

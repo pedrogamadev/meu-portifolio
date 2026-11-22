@@ -9,6 +9,7 @@ import { KpiStrip } from './KpiStrip'
 import { RoleChips } from './RoleChips'
 import { MediaSlot } from './MediaSlot'
 import { CaseStatus } from './CaseStatus'
+import { InlineText } from './RichText'
 
 const LABELS = {
   open: { pt: 'Ver case', en: 'View case' },
@@ -60,7 +61,9 @@ export function CaseCard({ item, size = 'sm', footnote, className }: CaseCardPro
               {item.title}
             </Link>
           </h3>
-          <p className="text-sm leading-relaxed text-muted-foreground">{item.tagline[language]}</p>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            <InlineText text={item.tagline[language]} />
+          </p>
         </div>
 
         <KpiStrip kpis={item.kpis} size="sm" />

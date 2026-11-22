@@ -1,7 +1,16 @@
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import perfilImg from '@/assets/perfil.png'
+import type { Kpi } from '@/data/cases/types'
+import { KpiStrip } from '@/components/cases/KpiStrip'
 import { useLanguage } from '../../contexts/LanguageContext'
+
+const HERO_KPIS: Kpi[] = [
+  { label: { pt: 'commits', en: 'commits' }, stat: 'total.commits' },
+  { label: { pt: 'repositórios', en: 'repositories' }, stat: 'total.repos' },
+  { label: { pt: 'sistemas na SEEC-RN', en: 'systems at SEEC-RN' }, stat: 'total.seecSystems' },
+  { label: { pt: 'SaaS próprio em produção', en: 'own SaaS in production' }, value: '1' },
+]
 
 export function Hero() {
   const { t } = useLanguage()
@@ -78,6 +87,14 @@ export function Hero() {
                   {t('hero.languages')}
                 </motion.div>
               </div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.38 }}
+              >
+                <KpiStrip kpis={HERO_KPIS} size="sm" />
+              </motion.div>
             </div>
 
             <motion.div

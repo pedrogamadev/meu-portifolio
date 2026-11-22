@@ -17,12 +17,15 @@ interface SurfaceProps extends HTMLAttributes<HTMLElement> {
   variant?: SurfaceVariant
   /** Realça a borda no hover e quando um link interno recebe foco por teclado. */
   interactive?: boolean
+  /** Borda esquerda em destaque (ex.: experiência atual). */
+  accent?: boolean
 }
 
 export function Surface({
   as: Tag = 'div',
   variant = 'solid',
   interactive = false,
+  accent = false,
   className,
   ...rest
 }: SurfaceProps) {
@@ -33,6 +36,7 @@ export function Surface({
         VARIANTS[variant],
         interactive &&
           'transition-colors duration-300 hover:border-primary/40 has-[a:focus-visible]:border-primary has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-primary',
+        accent && 'border-l-primary/70',
         className,
       )}
       {...rest}

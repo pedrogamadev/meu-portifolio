@@ -11,15 +11,19 @@ type NodeId = 'sso' | 'sgc' | 'oraculo' | 'controle' | 'fee' | 'bb'
 const VIEW = { width: 860, height: 440 }
 const NODE = { width: 132, height: 64 }
 
+type MapNode = { name: string; x: number; y: number; width?: number; external?: boolean }
+
 // Centros dos nós, em coordenadas do viewBox.
-const NODES: Record<NodeId, { name: string; x: number; y: number; external?: boolean }> = {
+const NODES: Record<NodeId, MapNode> = {
   sso: { name: 'SSO', x: 124, y: 232 },
   oraculo: { name: 'Oráculo', x: 344, y: 132 },
   sgc: { name: 'SGC', x: 344, y: 322 },
   controle: { name: 'Controle', x: 534, y: 322 },
   fee: { name: 'FEE', x: 746, y: 132 },
-  bb: { name: 'Banco do Brasil', x: 746, y: 322, external: true },
+  bb: { name: 'Banco do Brasil', x: 746, y: 322, width: 180, external: true },
 }
+
+const widthOf = (node: MapNode) => node.width ?? NODE.width
 
 const EDGES: [NodeId, NodeId][] = [
   ['sso', 'sgc'],
@@ -55,11 +59,11 @@ const COPY = {
 }
 
 /** Ponto na borda do retângulo do nó, na direção do outro nó. */
-function borderPoint(from: { x: number; y: number }, to: { x: number; y: number }, gap: number) {
+function borderPoint(from: MapNode, to: MapNode, gap: number) {
   const dx = to.x - from.x
   const dy = to.y - from.y
   const t = Math.min(
-    dx === 0 ? Infinity : (NODE.width / 2 + gap) / Math.abs(dx),
+    dx === 0 ? Infinity : (widthOf(from) / 2 + gap) / Math.abs(dx),
     dy === 0 ? Infinity : (NODE.height / 2 + gap) / Math.abs(dy),
   )
   return { x: from.x + dx * t, y: from.y + dy * t }
@@ -141,9 +145,9 @@ export function SeecEcosystemMap() {
             return (
               <g key={id}>
                 <rect
-                  x={node.x - NODE.width / 2}
+                  x={node.x - widthOf(node) / 2}
                   y={node.y - NODE.height / 2}
-                  width={NODE.width}
+                  width={widthOf(node)}
                   height={NODE.height}
                   className={node.external ? 'fill-background stroke-border' : 'fill-card stroke-muted-foreground'}
                   strokeDasharray={node.external ? '4 4' : undefined}
@@ -172,9 +176,9 @@ export function SeecEcosystemMap() {
               aria-label={t.open(node.name, commitsOf(id, language) ?? '0')}
               className="absolute border-2 border-transparent transition-colors hover:border-primary/60 focus-visible:border-primary focus-visible:outline-none"
               style={{
-                left: pct(node.x - NODE.width / 2, VIEW.width),
+                left: pct(node.x - widthOf(node) / 2, VIEW.width),
                 top: pct(node.y - NODE.height / 2, VIEW.height),
-                width: pct(NODE.width, VIEW.width),
+                width: pct(widthOf(node), VIEW.width),
                 height: pct(NODE.height, VIEW.height),
               }}
             />

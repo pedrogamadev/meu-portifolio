@@ -50,7 +50,7 @@ export const stacks = [
 ]
 
 
-export type ExperienceType = "current" | "parallel" | "business" | "previous"
+export type ExperienceType = "current" | "past" | "parallel" | "business" | "previous"
 
 export interface Experience {
   id: number
@@ -59,6 +59,8 @@ export interface Experience {
   company: string
   period: string
   description: string
+  /** `false` oculta a entrada (padrão: publicada). */
+  published?: boolean
 }
 
 export const experience: Experience[] = [
@@ -69,6 +71,15 @@ export const experience: Experience[] = [
     company: "Secretaria de Estado da Educação, do Esporte e do Lazer do Rio Grande do Norte",
     period: "Set/2025 — Atual",
     description: "Atuação no desenvolvimento e manutenção de sistemas web internos. Trabalho diariamente com construção de interfaces, integração e estruturação de APIs, modelagem de banco de dados e criação de dashboards, garantindo correções e melhorias contínuas nas demandas da secretaria."
+  },
+  {
+    id: 5,
+    type: "past",
+    published: false,
+    role: "Desenvolvedor Full Stack",
+    company: "CMV Atacado · distribuidora de maquiagem",
+    period: "PREENCHER — ago/2026",
+    description: "PREENCHER"
   },
   {
     id: 2,
