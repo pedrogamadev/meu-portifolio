@@ -5,6 +5,8 @@ import { ArrowLeft, ArrowUpRight, Github, ChevronLeft, ChevronRight } from 'luci
 import { portfolioData } from '@/data'
 import { getProjectImages } from '@/data/projectImages'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { useDocumentMeta } from '@/lib/useDocumentMeta'
+import { NotFound } from './NotFound'
 import type { Project } from '@/data/pt'
 import logoCatalogo from '@/assets/icons/logo-catalogo.png'
 import arabellaLogo from '@/assets/logo-arabella-dev.png'
@@ -100,20 +102,13 @@ export function ProjectDetail() {
     window.scrollTo(0, 0)
   }, [id])
 
+  useDocumentMeta(project ? `${project.title} · Pedro Gama` : undefined, project?.description)
+
   const isLive =
     project?.status === 'Em produção' || project?.status === 'Live'
 
   if (!project) {
-    return (
-      <main className="min-h-screen flex items-center justify-center">
-        <a
-          href="/#projects"
-          className="text-primary font-mono text-xs uppercase tracking-widest hover:underline"
-        >
-          ← {language === 'pt' ? 'Voltar aos projetos' : 'Back to projects'}
-        </a>
-      </main>
-    )
+    return <NotFound />
   }
 
   const images = getProjectImages(project.id)

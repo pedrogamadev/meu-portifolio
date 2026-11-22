@@ -11,6 +11,7 @@ import { Projects } from './components/sections/Projects'
 import { Experience } from './components/sections/Experience'
 import { Contact } from './components/sections/Contact'
 import { ProjectDetail } from './pages/ProjectDetail'
+import { NotFound } from './pages/NotFound'
 import { LanguageProvider } from './contexts/LanguageContext'
 
 function HomePage() {
@@ -53,6 +54,7 @@ function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/projeto/:id" element={<ProjectDetail />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
           <Footer />
           <FloatingWhatsApp />
