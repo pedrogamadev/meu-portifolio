@@ -42,7 +42,10 @@ export function Header() {
       }}
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
       style={{ pointerEvents: headerVisible ? 'auto' : 'none' }}
-      className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-sm border-b border-border/50 py-4"
+      // O vidro fica no ::before, não no header: assim o menu mobile (filho) também desfoca a página.
+      // 92% e blur médio porque capturas claras passam por baixo: com menos opacidade ou blur
+      // maior, a luz delas se espalha até "Falar comigo" e o terracota cai abaixo de AA.
+      className="fixed top-0 left-0 right-0 z-50 border-b border-foreground/[0.08] py-4 before:absolute before:inset-0 before:-z-10 before:bg-background/92 before:backdrop-blur-md before:backdrop-saturate-150 reduce-transparency:before:bg-background"
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
         <AnimatePresence mode="wait">
@@ -115,7 +118,7 @@ export function Header() {
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="md:hidden absolute top-full left-0 right-0 bg-background/90 backdrop-blur-sm border-b border-border/50 p-6 flex flex-col gap-4 shadow-xl"
+          className="md:hidden absolute top-full left-0 right-0 bg-background/92 backdrop-blur-md backdrop-saturate-150 border-b border-foreground/[0.08] shadow-[inset_0_1px_0_0_hsl(var(--foreground)/0.05),0_16px_32px_-16px_rgba(0,0,0,0.7)] p-6 flex flex-col gap-4 reduce-transparency:bg-background"
         >
           {navLinks.map((link) => (
             <a

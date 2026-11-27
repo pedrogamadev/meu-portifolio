@@ -4,6 +4,7 @@ import { MotionConfig } from 'framer-motion'
 import { Header } from './components/layout/Header'
 import { Footer } from './components/layout/Footer'
 import { FloatingWhatsApp } from './components/layout/FloatingWhatsApp'
+import { Ambient } from './components/layout/Ambient'
 import { Hero } from './components/sections/Hero'
 import { About } from './components/sections/About'
 import { Stack } from './components/sections/Stack'
@@ -50,7 +51,9 @@ function App() {
       <LanguageProvider>
         {/* Animações de transformação respeitam prefers-reduced-motion do sistema. */}
         <MotionConfig reducedMotion="user">
-          <div className="min-h-screen bg-background text-foreground font-serif selection:bg-primary/30 selection:text-white">
+          {/* isolate: a luz ambiente (-z-10) fica acima deste fundo e abaixo do conteúdo. */}
+          <div className="isolate min-h-screen bg-background text-foreground font-serif selection:bg-primary/30 selection:text-white">
+            <Ambient />
             <Header />
             <Routes>
               <Route path="/" element={<HomePage />} />
