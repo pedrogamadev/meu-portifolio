@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { portfolioData } from '@/data'
 import { useLanguage } from '../../contexts/LanguageContext'
 import { X } from 'lucide-react'
+import { Surface } from '@/components/ui/Surface'
 
 export function FloatingWhatsApp() {
   const { language } = useLanguage()
@@ -43,36 +44,36 @@ export function FloatingWhatsApp() {
     <div className="fixed bottom-6 right-6 z-[99] flex flex-col items-end gap-3 pointer-events-none">
       <AnimatePresence>
         {showNotification && (
+          // Sem `filter` na animação: filter no pai impede o vidro do balão de enxergar a página.
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.9, filter: 'blur(4px)' }}
-            animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-            exit={{ opacity: 0, y: 10, scale: 0.9, filter: 'blur(2px)' }}
+            initial={{ opacity: 0, y: 20, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.9 }}
             transition={{ type: 'spring', damping: 20, stiffness: 300 }}
-            className="pointer-events-auto bg-card border border-border shadow-[0_10px_40px_-10px_rgba(0,0,0,0.3)] rounded-2xl p-4 mb-2 relative flex items-start gap-3 w-64 origin-bottom-right"
+            className="pointer-events-auto mb-2 w-64 origin-bottom-right"
           >
-            {/* Pulse Indicator */}
-            <div className="w-2.5 h-2.5 rounded-full bg-green-500 absolute -top-1 -left-1 ring-2 ring-background animate-pulse" />
-            
-            <div className="flex-1">
-              <p className="text-sm font-bold text-foreground mb-1 tracking-tight">
-                {language === 'pt' ? 'Pedro Gama' : 'Pedro Gama'}
-              </p>
-              <p className="text-[13px] text-muted-foreground leading-snug">
-                {language === 'pt' ? 'Ei, vamos conversar! 👋' : 'Hey, let\'s chat! 👋'}
-              </p>
-            </div>
-            <button 
-              onClick={(e) => {
-                e.preventDefault()
-                setShowNotification(false)
-              }}
-              className="text-muted-foreground hover:text-foreground transition-colors p-1"
-            >
-              <X size={14} />
-            </button>
-            
-            {/* Tooltip Arrow */}
-            <div className="absolute -bottom-2 right-6 w-4 h-4 bg-card border-b border-r border-border transform rotate-45 rounded-sm" />
+            <Surface variant="raised" className="relative flex items-start gap-3 p-4">
+              {/* Pulse Indicator */}
+              <div className="w-2.5 h-2.5 rounded-full bg-green-500 absolute -top-1 -left-1 ring-2 ring-background animate-pulse" />
+
+              <div className="flex-1">
+                <p className="text-sm font-bold text-foreground mb-1 tracking-tight">
+                  {language === 'pt' ? 'Pedro Gama' : 'Pedro Gama'}
+                </p>
+                <p className="text-[13px] text-muted-foreground leading-snug">
+                  {language === 'pt' ? 'Ei, vamos conversar! 👋' : 'Hey, let\'s chat! 👋'}
+                </p>
+              </div>
+              <button 
+                onClick={(e) => {
+                  e.preventDefault()
+                  setShowNotification(false)
+                }}
+                className="text-muted-foreground hover:text-foreground transition-colors p-1"
+              >
+                <X size={14} />
+              </button>
+            </Surface>
           </motion.div>
         )}
       </AnimatePresence>

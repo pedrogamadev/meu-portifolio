@@ -2,7 +2,8 @@ import { motion } from 'framer-motion'
 import { portfolioData } from '@/data'
 import type { Experience, ExperienceType } from '@/data/pt'
 import { Section } from '../layout/Section'
-import { Briefcase, Calendar, Code2, Store, Users } from 'lucide-react'
+import { Surface } from '@/components/ui/Surface'
+import { Briefcase, Calendar, Code2, History, Store, Users } from 'lucide-react'
 import { useLanguage } from '../../contexts/LanguageContext'
 import arabellaLogo from '@/assets/logo-arabella-dev.png'
 
@@ -32,6 +33,11 @@ const typeDetails: Record<ExperienceType, {
       ],
     },
     current: true,
+  },
+  past: {
+    icon: History,
+    label: { pt: 'Anterior', en: 'Previous' },
+    focus: { pt: 'PREENCHER', en: 'PREENCHER' },
   },
   parallel: {
     icon: Briefcase,
@@ -64,18 +70,18 @@ const typeDetails: Record<ExperienceType, {
   },
 }
 
-const stats = {
+const getStats = (fronts: number) => ({
   pt: [
-    { value: '4', label: 'frentes de experiência' },
+    { value: String(fronts), label: 'frentes de experiência' },
     { value: '2025', label: 'atuação técnica atual' },
     { value: 'full stack', label: 'da regra ao deploy' },
   ],
   en: [
-    { value: '4', label: 'experience fronts' },
+    { value: String(fronts), label: 'experience fronts' },
     { value: '2025', label: 'current technical work' },
     { value: 'full stack', label: 'from rules to deploy' },
   ],
-}
+})
 
 function ExperienceCard({ exp, index, language }: { exp: Experience; index: number; language: 'pt' | 'en' }) {
   const details = typeDetails[exp.type]
@@ -83,14 +89,17 @@ function ExperienceCard({ exp, index, language }: { exp: Experience; index: numb
   const chapter = String(index + 1).padStart(2, '0')
 
   return (
-    <motion.article
+    <motion.div
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ delay: index * 0.07, duration: 0.35 }}
-      className={`group relative overflow-hidden border border-border bg-card/35 transition-colors duration-300 hover:border-primary/25 hover:bg-white/[0.02] ${
-        details.current ? 'border-l-primary/70' : ''
-      }`}
+    >
+    <Surface
+      as="article"
+      interactive
+      accent={details.current}
+      className="group relative overflow-hidden"
     >
       <span className="pointer-events-none absolute -right-3 -top-7 font-mono text-[6rem] font-bold leading-none text-white/[0.025] transition-colors duration-300 group-hover:text-primary/[0.055] md:text-[7rem]">
         {chapter}
@@ -165,14 +174,15 @@ function ExperienceCard({ exp, index, language }: { exp: Experience; index: numb
           </div>
         </div>
       </div>
-    </motion.article>
+    </Surface>
+    </motion.div>
   )
 }
 
 export function Experience() {
   const { language } = useLanguage()
-  const { experience } = portfolioData[language]
-  const currentStats = stats[language]
+  const experience = portfolioData[language].experience.filter(exp => exp.published !== false)
+  const currentStats = getStats(experience.length)[language]
 
   return (
     <Section id="experience">
@@ -199,7 +209,7 @@ export function Experience() {
             </p>
           </div>
 
-          <div className="grid grid-cols-3 border border-border bg-card/30">
+          <Surface className="grid grid-cols-3">
             {currentStats.map((stat) => (
               <div key={stat.label} className="border-r border-border p-3 last:border-r-0 md:p-4">
                 <p className="font-mono text-xs uppercase tracking-widest text-primary">
@@ -210,7 +220,7 @@ export function Experience() {
                 </p>
               </div>
             ))}
-          </div>
+          </Surface>
         </div>
 
         <div className="space-y-3">

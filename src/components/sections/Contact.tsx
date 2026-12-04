@@ -4,6 +4,7 @@ import { Section } from '../layout/Section'
 import { Mail, Github, Linkedin, MessageCircle, Send, Instagram } from 'lucide-react'
 import { portfolioData } from '@/data'
 import { useLanguage } from '../../contexts/LanguageContext'
+import { Surface } from '@/components/ui/Surface'
 
 type ContactFormState = {
   name: string
@@ -126,72 +127,73 @@ export function Contact() {
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="p-8 rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl"
         >
-          <form className="space-y-6" onSubmit={handleSubmit}>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Surface className="p-8">
+            <form className="space-y-6" onSubmit={handleSubmit}>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">
+                    {language === 'pt' ? 'Nome' : 'Name'}
+                  </label>
+                  <input
+                    name="name"
+                    type="text"
+                    value={form.name}
+                    onChange={handleChange}
+                    placeholder={language === 'pt' ? 'Seu nome' : 'Your name'}
+                    className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">Email</label>
+                  <input
+                    name="email"
+                    type="email"
+                    value={form.email}
+                    onChange={handleChange}
+                    placeholder="seu@email.com"
+                    className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors"
+                  />
+                </div>
+              </div>
+
               <div className="space-y-2">
                 <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">
-                  {language === 'pt' ? 'Nome' : 'Name'}
+                  {language === 'pt' ? 'Assunto' : 'Subject'}
                 </label>
                 <input
-                  name="name"
+                  name="subject"
                   type="text"
-                  value={form.name}
+                  value={form.subject}
                   onChange={handleChange}
-                  placeholder={language === 'pt' ? 'Seu nome' : 'Your name'}
+                  placeholder={language === 'pt' ? 'Sobre o que você quer conversar?' : 'What do you want to talk about?'}
                   className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors"
                 />
               </div>
+
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">Email</label>
-                <input
-                  name="email"
-                  type="email"
-                  value={form.email}
+                <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">
+                  {language === 'pt' ? 'Mensagem' : 'Message'}
+                </label>
+                <textarea
+                  name="message"
+                  rows={4}
+                  value={form.message}
                   onChange={handleChange}
-                  placeholder="seu@email.com"
-                  className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors"
+                  placeholder={language === 'pt' ? 'Pode me contar um pouco mais por aqui.' : 'Tell me a bit more about it.'}
+                  className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors resize-none"
                 />
               </div>
-            </div>
 
-            <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">
-                {language === 'pt' ? 'Assunto' : 'Subject'}
-              </label>
-              <input
-                name="subject"
-                type="text"
-                value={form.subject}
-                onChange={handleChange}
-                placeholder={language === 'pt' ? 'Sobre o que você quer conversar?' : 'What do you want to talk about?'}
-                className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">
-                {language === 'pt' ? 'Mensagem' : 'Message'}
-              </label>
-              <textarea
-                name="message"
-                rows={4}
-                value={form.message}
-                onChange={handleChange}
-                placeholder={language === 'pt' ? 'Pode me contar um pouco mais por aqui.' : 'Tell me a bit more about it.'}
-                className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors resize-none"
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="w-full py-4 rounded-xl bg-primary text-primary-foreground font-bold flex items-center justify-center gap-2 hover:shadow-[0_0_20px_rgba(170,59,255,0.4)] transition-all group"
-            >
-              {language === 'pt' ? 'Enviar no WhatsApp' : 'Send via WhatsApp'}
-              <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-            </button>
-          </form>
+              <button
+                type="submit"
+                className="w-full py-4 rounded-xl bg-primary text-primary-foreground font-bold flex items-center justify-center gap-2 hover:shadow-[0_0_20px_rgba(170,59,255,0.4)] transition-all group"
+              >
+                {language === 'pt' ? 'Enviar no WhatsApp' : 'Send via WhatsApp'}
+                <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+              </button>
+            </form>
+          </Surface>
         </motion.div>
       </div>
     </Section>

@@ -50,8 +50,12 @@ export function About() {
 
   useEffect(() => {
     window.addEventListener('scroll', handleScroll, { passive: true })
-    handleScroll()
-    return () => window.removeEventListener('scroll', handleScroll)
+    // Posição inicial calculada no próximo frame, fora do corpo do efeito.
+    const frame = requestAnimationFrame(handleScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', handleScroll)
+    }
   }, [handleScroll])
 
   return (
